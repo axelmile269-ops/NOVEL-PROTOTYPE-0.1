@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAZZBUNNY Entertainment — Game 3 Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080a0e;
+    --surface: #0d1017;
+    --surface2: #111520;
+    --border: rgba(255,255,255,0.07);
+    --accent: #a8c4e0;
+    --accent2: #e0c4a8;
+    --text: #d4cfc8;
+    --text-muted: #6b7280;
+    --text-dim: #3d4350;
+    --lumi: #7eb8d4;
+    --soren: #c9b99a;
+    --elton: #8a9bb0;
+    --scene: #4a5568;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.85;
+    min-height: 100vh;
+  }
+
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(126,184,212,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-eyebrow {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+
+  .cover-studio {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0.7;
+  }
+
+  .cover-title {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .cover-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4rem;
+  }
+
+  .cover-tagline {
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 5rem;
+  }
+
+  .cover-divider {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--border), transparent);
+    margin: 0 auto 3rem;
+  }
+
+  .cover-meta {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    line-height: 2;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+  }
+
+  .chapter-break {
+    text-align: center;
+    padding: 6rem 2rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 5rem 0;
+  }
+
+  .chapter-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .chapter-title {
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .chapter-sub {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  .scene-header {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--scene);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .scene-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .prose {
+    color: var(--text);
+    margin-bottom: 1.8rem;
+    font-size: 1.05rem;
+  }
+
+  .prose.atmospheric {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--border);
+    margin: 2.5rem 0;
+  }
+
+  .dialogue-block {
+    margin: 2.5rem 0;
+  }
+
+  .speaker {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .speaker.soren { color: var(--soren); }
+  .speaker.lumi { color: var(--lumi); }
+  .speaker.elton { color: var(--elton); }
+  .speaker.system { color: var(--text-dim); }
+
+  .line {
+    font-size: 1.1rem;
+    color: #e8e4de;
+    padding-left: 1rem;
+    line-height: 1.75;
+  }
+
+  .direction {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding-left: 1rem;
+    margin-top: 0.3rem;
+  }
+
+  .visual-note {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 1.2rem 1.5rem;
+    margin: 2.5rem 0;
+    font-size: 0.88rem;
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+    line-height: 1.7;
+  }
+
+  .visual-note span {
+    display: block;
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 3.5rem 0;
+    color: var(--text-dim);
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-divider-sym {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+  }
+
+  .lumi-appear {
+    background: linear-gradient(135deg, rgba(126,184,212,0.04), transparent);
+    border: 1px solid rgba(126,184,212,0.12);
+    border-radius: 4px;
+    padding: 2rem;
+    margin: 2.5rem 0;
+  }
+
+  .ending-block {
+    text-align: center;
+    padding: 5rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .ending-title {
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+
+  .ending-text {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 3rem;
+    line-height: 1.9;
+  }
+
+  .blackscreen {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 3rem;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem 6rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  .footer-note {
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .cover { min-height: auto; padding: 3rem 2rem; }
+    .chapter-break { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-eyebrow">Fazzbunny Entertainment™ — Prototype Story Document</div>
+  <div class="cover-studio">Game 3 — Untitled</div>
+  <h1 class="cover-title">SOREN</h1>
+  <div class="cover-subtitle">A Story About What Remains</div>
+  <p class="cover-tagline">"Human civilization failed.<br>But emotional connection survived."</p>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    Characters: Soren Kai · Lumi · Elton Mori<br>
+    Classification: Emotional Sci-Fi Adventure<br>
+    Universe: Fazzbunny Entertainment™<br>
+    Timeline: Far-future — Post-Collapse Era
+  </div>
+</div>
+
+<!-- CHAPTER 1 -->
+<div class="page">
+
+  <div class="chapter-break">
+    <div class="chapter-num">Chapter One</div>
+    <h2 class="chapter-title">The Dome</h2>
+    <div class="chapter-sub">Everything you see was built for you.</div>
+  </div>
+
+  <div class="scene-header">Scene 001 — Interior — City District — Morning</div>
+
+  <div class="visual-note">
+    <span>Visual Direction</span>
+    The city is breathtaking. Wide, clean streets. Holographic sky shifts slowly from deep violet to gold — a perfect simulated sunrise. Children walk to school. Market stalls open. Everything feels warm, designed, impossibly beautiful. There is no noise pollution. No poverty. No decay. It is a world that feels too good. Too controlled.
+  </div>
+
+  <p class="prose">
+    The city has no name in school textbooks. People simply call it Home.
+  </p>
+
+  <p class="prose">
+    Streets are wide and white. The sky — a seamless projection — glows soft amber at this hour, the automated sunrise cycling through its daily sequence. Somewhere above the dome's interior surface, tiny climate emitters release a gentle warmth.
+  </p>
+
+  <p class="prose atmospheric">
+    Nobody questions the sky. Nobody wonders if it is real. It has always been there. It has always been enough.
+  </p>
+
+  <div class="section-divider"><div class="section-divider-sym">◆</div></div>
+
+  <div class="scene-header">Scene 002 — Interior — Soren's Room — Early Morning</div>
+
+  <p class="prose">
+    Soren Kai is seventeen years old. He wakes up the same way he has for as long as he can remember — to the soft chime of the city's automated morning signal, a sound so familiar it barely registers as sound anymore.
+  </p>
+
+  <p class="prose">
+    His room is modest for someone whose father runs the city. That was Soren's choice. He never liked the idea that things should be given. He liked earning them. Understanding them. Taking them apart to see how they worked.
+  </p>
+
+  <p class="prose">
+    On his desk: scattered engineering sketches. Half-assembled mechanical components. A small photograph — a family photo — that he keeps face-down.
+  </p>
+
+  <p class="prose atmospheric">
+    He has never asked why the photo bothers him. He simply learned to leave it down.
+  </p>
+
+  <div class="section-divider"><div class="section-divider-sym">◆</div></div>
+
+  <div class="scene-header">Scene 003 — Interior — Breakfast — Morning</div>
+
+  <p class="prose">
+    The house AI announces that his father has already left for the facility. As usual. Soren eats alone.
+  </p>
+
+  <div class="dialogue-block">
+    <div class="speaker system">House System</div>
+    <div class="line">"Director Mori departed at 04:22. He left no message."</div>
+  </div>
+
+  <div class="dialogue-block">
+    <div class="speaker soren">Soren</div>
+    <div class="line">"He never does."</div>
+    <div class="direction">He says it quietly. Not with anger. More like a fact he stopped fighting a long time ago.</div>
+  </div>
+
+  <p class="prose">
+    Soren finishes eating and leaves the house. Outside, the city is already alive with the gentle rhythm of people who have never questioned why their world is so perfect.
+  </p>
+
+</div>
+
+<!-- CHAPTER 2 -->
+<div class="page">
+
+  <div class="chapter-break">
+    <div class="chapter-num">Chapter Two</div>
+    <h2 class="chapter-title">Lockdown</h2>
+    <div class="chapter-sub">The city does not panic. It simply... stops.</div>
+  </div>
+
+  <div class="scene-header">Scene 004 — Exterior — City Center — Midday</div>
+
+  <p class="prose">
+    The emergency signal comes at 12:14.
+  </p>
+
+  <p class="prose">
+    It is a sound no one in the dome has heard before — not in Soren's lifetime, not in anyone's — because emergencies do not happen here. The city was built to prevent emergencies.
+  </p>
+
+  <div class="visual-note">
+    <span>Visual Direction</span>
+    The holographic sky flickers. Just once. It is barely noticeable — a half-second stutter in the projection — but Soren sees it. Around him, people stop walking and look up. The warmth in the air feels suddenly thin.
+  </div>
+
+  <div class="dialogue-block">
+    <div class="speaker system">City Broadcast</div>
+    <div class="line">"Attention. This is an automated security notice. Sector 4 administrative facilities are entering precautionary lockdown. Please remain calm. Please remain in designated zones. This is not a drill."</div>
+  </div>
+
+  <p class="prose atmospheric">
+    The broadcast ends. The city stays quiet for a moment — that particular quiet that happens before people decide how to feel.
+  </p>
+
+  <p class="prose">
+    Then Soren's communicator vibrates. A single message from an unknown internal system ID.
+  </p>
+
+  <div class="dialogue-block">
+    <div class="speaker system">Unknown ID — 12:14:38</div>
+    <div class="line">"Director Mori has not been located. Facility security is non-responsive. Personnel advised not to approach Sector 4."</div>
+  </div>
+
+  <p class="prose">
+    Soren reads it twice.
+  </p>
+
+  <p class="prose">
+    Then he runs.
+  </p>
+
+  <div class="section-divider"><div class="section-divider-sym">◆</div></div>
+
+  <div class="scene-header">Scene 005 — Exterior — Streets — Running</div>
+
+  <p class="prose">
+    The city begins to behave strangely as Soren moves through it. Not dramatically — just subtly wrong. Like a machine that has been asked to do something it was not designed for.
+  </p>
+
+  <p class="prose">
+    Security drones hover at intersections that are normally unwatched. Side streets are sealed with retractable barriers that Soren has never seen deployed before. The holographic sky above has returned to its normal amber glow but now it feels less like warmth and more like something being maintained.
+  </p>
+
+  <p class="prose atmospheric">
+    Everything is fine, the city seems to say. Everything is exactly as it should be. Please do not look too closely.
+  </p>
+
+  <p class="prose">
+    Soren keeps running.
+  </p>
+
+  <div class="section-divider"><div class="section-divider-sym">◆</div></div>
+
+  <div class="scene-header">Scene 006 — Exterior — Central Bridge — Afternoon</div>
+
+  <p class="prose">
+    He stops at the bridge connecting the residential district to Sector 4.
+  </p>
+
+  <p class="prose">
+    The bridge is sealed. Not with drones or guards — just a clean white barrier panel, no explanation, no override option. Soren presses his access ID against the panel. It flashes red once. Then the screen goes dark.
+  </p>
+
+  <div class="dialogue-block">
+    <div class="speaker soren">Soren</div>
+    <div class="line">"That's my father's facility. My ID should work anywhere in this city."</div>
+    <div class="direction">He says it to no one. He is alone on the bridge. The wind — which is artificial, generated by circulation systems — moves through his hair. Below the bridge: the decorative waterway that runs through the city's center district. The water is also artificial. Everything here is artificial. He has simply never thought about it before.</div>
+  </div>
+
+</div>
+
+<!-- CHAPTER 3 -->
+<div class="page">
+
+  <div class="chapter-break">
+    <div class="chapter-num">Chapter Three</div>
+    <h2 class="chapter-title">Lumi</h2>
+    <div class="chapter-sub">She has been watching him for a long time.</div>
+  </div>
+
+  <div class="scene-header">Scene 007 — Exterior — Central Bridge — Afternoon</div>
+
+  <div class="lumi-appear">
+
+    <div class="visual-note" style="margin: 0 0 1.5rem; border-left-color: var(--lumi);">
+      <span style="color: var(--lumi);">Visual Direction — Lumi Appears</span>
+      She materializes without announcement. No dramatic light effect. No sound. One moment the bridge railing ahead of Soren is empty. The next moment she is simply there — sitting on it, legs crossed, watching him. She looks around fifteen or sixteen. Her appearance is clean and still, like a photograph that has learned to breathe. Her eyes are slightly too reflective in the light. Everything about her is almost right. Almost.
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker lumi">Lumi</div>
+      <div class="line">"You've been running."</div>
+      <div class="direction">Not a question. More like an observation she has been waiting to say out loud.</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker soren">Soren</div>
+      <div class="line">"Who are you?"</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker lumi">Lumi</div>
+      <div class="line">"I've been here a long time. You just never looked in the right direction."</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker soren">Soren</div>
+      <div class="line">"That's not an answer."</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker lumi">Lumi</div>
+      <div class="line">"No. It isn't."</div>
+      <div class="direction">She glances toward the sealed barrier. Then back at Soren. Something in her expression is careful. She is choosing what to say the way someone chooses which door to open first.</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker lumi">Lumi</div>
+      <div class="line">"Your father isn't in the facility."</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker soren">Soren</div>
+      <div class="line">"How do you know that?"</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker lumi">Lumi</div>
+      <div class="line">"Because I know most things about this city. And some things about you."</div>
+      <div class="direction">Beat.</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker lumi">Lumi</div>
+      <div class="line">"I know you take engineering sketches to bed. I know you keep that photograph face-down because something about it feels wrong and you don't know why. I know you've stood at the edge of the outer district and looked at the dome wall and wondered what's on the other side."</div>
+    </div>
+
+    <p class="prose" style="margin-top: 1.5rem;">
+      Soren stares at her. There is a long silence.
+    </p>
+
+    <div class="dialogue-block">
+      <div class="speaker soren">Soren</div>
+      <div class="line">"There's nothing on the other side. The dome is the boundary of—"</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker lumi">Lumi</div>
+      <div class="line">"Soren."</div>
+      <div class="direction">She says his name like she has said it a thousand times before. Like it is familiar in her mouth. She steps down from the railing and walks toward him. Up close, he notices: when her foot touches the ground, there is no weight. No sound. No displacement. She stands in front of him and holds his gaze.</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker lumi">Lumi</div>
+      <div class="line">"There is something on the other side."</div>
+    </div>
+
+  </div>
+
+  <div class="section-divider"><div class="section-divider-sym">◆</div></div>
+
+  <div class="scene-header">Scene 008 — Exterior — Outer District — Late Afternoon</div>
+
+  <p class="prose">
+    Lumi leads him through side routes he has never used. Not because they are hidden — they are not. They have always been there. But they lead toward parts of the city that feel quietly discouraged. No signs pointing you away. Just nothing pointing you toward them.
+  </p>
+
+  <p class="prose atmospheric">
+    Designed absence. The city is very good at that.
+  </p>
+
+  <p class="prose">
+    They reach the outer district wall. Here the beautiful architecture of the city's interior gives way to something plainer — a curved structural surface, matte gray, no windows, no decoration. The dome from the inside.
+  </p>
+
+  <div class="dialogue-block">
+    <div class="speaker soren">Soren</div>
+    <div class="line">"We've always been told this is the structural outer boundary. That beyond this is—"</div>
+  </div>
+
+  <div class="dialogue-block">
+    <div class="speaker lumi">Lumi</div>
+    <div class="line">"Empty atmospheric pressure. Yes. That's what they teach."</div>
+  </div>
+
+  <div class="dialogue-block">
+    <div class="speaker soren">Soren</div>
+    <div class="line">"That's not what's out there?"</div>
+  </div>
+
+  <p class="prose">
+    Lumi looks at him for a long moment. There is something happening in her expression — something that looks almost like grief, the way grief sometimes looks on someone who has known a truth for a very long time and has been waiting for the right moment to share it.
+  </p>
+
+  <div class="dialogue-block">
+    <div class="speaker lumi">Lumi</div>
+    <div class="line">"There is an entire world out there, Soren."</div>
+    <div class="direction">Quiet. Steady.</div>
+  </div>
+
+  <div class="dialogue-block">
+    <div class="speaker lumi">Lumi</div>
+    <div class="line">"It's broken. It's dangerous. Most of it is unrecognizable. But it exists."</div>
+  </div>
+
+  <div class="dialogue-block">
+    <div class="speaker lumi">Lumi</div>
+    <div class="line">"And your father built this dome to keep you from ever finding it."</div>
+  </div>
+
+  <p class="prose atmospheric">
+    The artificial wind passes through the outer district. Above them, the holographic sky begins its early evening sequence — deep blue softening toward dark. It is beautiful. It has always been beautiful. Now it feels like a painting hung over a window.
+  </p>
+
+  <div class="dialogue-block">
+    <div class="speaker soren">Soren</div>
+    <div class="line">"Why?"</div>
+  </div>
+
+  <div class="dialogue-block">
+    <div class="speaker lumi">Lumi</div>
+    <div class="line">"Because he loves you."</div>
+    <div class="direction">A pause. Then, softer —</div>
+  </div>
+
+  <div class="dialogue-block">
+    <div class="speaker lumi">Lumi</div>
+    <div class="line">"And because he's afraid of what you'll understand when you see it."</div>
+  </div>
+
+</div>
+
+<!-- ENDING OF PROTOTYPE -->
+<div class="page">
+
+  <div class="ending-block">
+    <div class="chapter-num" style="margin-bottom: 1.5rem;">End of Prototype — Chapter One–Three</div>
+    <h2 class="ending-title">What Comes Next</h2>
+    <p class="ending-text">
+      Soren leaves the dome for the first time.<br><br>
+      He finds a world he was never supposed to see — ruined, vast, and full of people who survived what the city pretended never happened.<br><br>
+      And slowly, question by question, truth by truth, he begins to understand what his father built.<br><br>
+      And what his father is.<br><br>
+      And what he himself is.
+    </p>
+
+    <div class="section-divider" style="max-width: 300px; margin: 0 auto 3rem;"><div class="section-divider-sym">◆</div></div>
+
+    <p class="ending-text" style="font-size: 0.88rem; color: var(--text-dim);">
+      "The father did not build the dome because the world outside was dangerous.<br>
+      He built it because he could not bear to lose something again."
+    </p>
+
+    <div class="blackscreen">— Black Screen —</div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-logo">Fazzbunny Entertainment™</div>
+  <div class="footer-logo" style="margin-top: 0.5rem; font-size: 10px; letter-spacing: 0.2em;">Story Universe — Game 3 Prototype Document</div>
+  <div class="footer-note">This document is a prototype storybook for internal creative development.<br>Characters, events, and world details are subject to change.</div>
+</div>
+
+</body>
+</html>
